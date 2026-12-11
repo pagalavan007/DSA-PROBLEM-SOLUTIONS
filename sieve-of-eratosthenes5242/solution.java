@@ -1,25 +1,34 @@
-class Solution {
+public class Solution {
     public ArrayList<Integer> sieve(int n) {
-        // code here
-        ArrayList<Integer> result=new ArrayList<>();
-        if(n>1){
-        result.add(2);
-            
+        ArrayList<Integer> result = new ArrayList<>();
+
+        
+
+        // Boolean array to track prime status
+        boolean[] isPrime = new boolean[n + 1];
+
+        // Initially assume all numbers >= 2 are prime
+        for (int i = 2; i <= n; i++) {
+            isPrime[i] = true;
         }
-        for(int i=3;i<=n;i++){
-            if(factor(i)){
+
+        // Sieve of Eratosthenes
+        for (int i = 2; i * i <= n; i++) {
+            if (isPrime[i]) {
+                for (int j = i * i; j <= n; j += i) {
+                    isPrime[j] = false;
+                }
+            }
+        }
+
+        // Collect all primes
+        for (int i = 2; i <= n; i++) {
+            if (isPrime[i]) {
                 result.add(i);
             }
         }
+
         return result;
     }
-    static boolean factor(int i){
-        for(int x=2;x*x<=i;x++){
-            if(i%x==0){
-                return false;
-            }
-        }
-        return true;
-        
-    }
+
 }
