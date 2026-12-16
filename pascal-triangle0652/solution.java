@@ -7,15 +7,16 @@ class Solution {
             return result;
         }
        
-        recursion(n,result);
+        recursion(n,result,1,1);
         return result;
     }
-    public void recursion(int n,ArrayList<Integer> result){
-        int ans=1;
-        for(int i=1;i<n;i++){
-            ans=ans*(n-i);
-            ans=ans/i;
-            result.add(ans);
+    public void recursion(int n,ArrayList<Integer> result,int i,int ans){
+        if(i<n){
+        ans=ans*(n-i);
+        ans=ans/i;
+        result.add(ans);
+        
+        recursion(n,result,i+1,ans);
         }
     }
 }
