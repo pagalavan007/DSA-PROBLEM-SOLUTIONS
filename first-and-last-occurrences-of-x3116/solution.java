@@ -4,23 +4,45 @@ class Solution {
         ArrayList<Integer> result=new ArrayList<>();
         int low=0;
         int high=arr.length-1;
-        while(low<=high&&arr[low]!=x){
-            low++;
+        int mid=0;
+        int first=-1;
+        int last=-1;
+        while(low<=high){
+            mid=(low+high)/2;
+            if(arr[mid]==x){
+                first=mid;
+                high=mid-1;
+            }
+            else if(arr[mid]>x){
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
         }
-        while(high>=low&&arr[high]!=x){
-            high--;
+        low=0;
+        high=arr.length-1;
+        while(low<=high){
+            mid=(low+high)/2;
+            if(arr[mid]==x){
+                last=mid;
+                low=mid+1;
+            }
+            else if(arr[mid]>x){
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
         }
-        if(low<=high&&arr[low]==x&&arr[high]==x){
-            result.add(low);
-            result.add(high);
-        }
-        else{
-            result.add(-1);
-            result.add(-1);
-            
-        }
+        
+        
+            result.add(first);
+            result.add(last);
+
+        
 
         return result;
-        
+
     }
 }
