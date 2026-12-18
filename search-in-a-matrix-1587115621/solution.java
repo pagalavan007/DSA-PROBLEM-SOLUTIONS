@@ -1,21 +1,18 @@
 class Solution {
     public boolean searchMatrix(int[][] mat, int x) {
         // code here
-        for(int i=0;i<mat.length;i++){
-            int low=0;
-            int high=mat[i].length-1;
-            int mid=0;
-            while(low<=high){
-                mid=(low+high)/2;
-                if(mat[i][mid]==x){
-                    return true;
-                }
-                else if(mat[i][mid]>x){
-                    high=mid-1;
-                }
-                else{
-                    low=mid+1;
-                }
+        int rows=mat.length;
+        int cols=mat[0].length-1;
+        int row=0;
+        while(row<rows&&cols>=0){
+            if(mat[row][cols]==x){
+                return true;
+            }
+            else if(mat[row][cols]<x){
+                row++;
+            }
+            else{
+                cols--;
             }
         }
         return false;
