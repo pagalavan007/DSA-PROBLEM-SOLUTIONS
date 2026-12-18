@@ -1,19 +1,22 @@
 class Solution {
     public int findKRotation(int arr[]) {
         // Code here
-        int[] re=new int[arr.length];
-        for(int i=0;i<arr.length;i++){
-            re[i]=arr[i];
-        }
-        Arrays.sort(re);
-        int min=re[0];
-        
+        int low=0;
         int high=arr.length-1;
-        for(int i=0;i<=high;i++){
-            if(arr[i]==min){
-                return i;
+        int min=arr[0];
+        int mid=0;
+        int index=0;
+        while(low<=high){
+            mid=(low+high)/2;
+            if(min>arr[mid]){
+                min=arr[mid];
+                index=mid;
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
             }
         }
-        return 0;
+        return index;
     }
 }
