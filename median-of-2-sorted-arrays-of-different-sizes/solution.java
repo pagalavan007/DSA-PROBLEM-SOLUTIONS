@@ -1,26 +1,51 @@
 class Solution {
     public double medianOf2(int a[], int b[]) {
         // Code Here
-        int index=0;
-        int m=a.length;
-        int n=b.length;
-        int[] res=new int[m+n];
-        for(int i=0;i<m;i++){
-            res[index]=a[i];
-            index++;
-        }
-        for(int j=0;j<n;j++){
-            res[index]=b[j];
-            index++;
+        int n1=a.length;
+        int n2=b.length;
+        if(n1>n2){
+            return medianOf2(b,a);
         }
         int low=0;
-        int high=index;
-        Arrays.sort(res);
-        int mid=(low+high)/2;
-        if((index)%2==0){
-            double ans=(double)(res[mid]+res[mid-1])/2;
-            return ans;
+        int high=n1;
+        int mid1=0;
+        int mid2=0;
+        int n=n1+n2;
+        int left=(n+1)/2;
+        while(low<=high){
+            mid1=(low+high)/2;
+            mid2=left-mid1;
+            int l1=Integer.MIN_VALUE;
+            int l2=Integer.MIN_VALUE;
+            int r1=Integer.MAX_VALUE;
+            int r2=Integer.MAX_VALUE;
+            if(mid1<n1){
+                r1=a[mid1];
+            } 
+            if(mid2<n2){
+                r2=b[mid2];
+            }
+            if(mid1-1>=0){
+                l1=a[mid1-1];
+            }
+            if(mid2-1>=0){
+                l2=b[mid2-1];
+            }
+            if(l1<=r2&&l2<=r1){
+                if(n%2==1){
+                    return Math.max(l1,l2);
+                }
+                else{
+                    return (double)((Math.max(l1,l2))+Math.min(r1,r2))/2;
+                }
+            }
+            else if(l1>r2){
+                high=mid1-1;
+            }
+            else{
+                low=mid1+1;
+            }
         }
-        return res[mid];
+        return 0;
     }
 }
