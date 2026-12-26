@@ -13,15 +13,14 @@ class Node {
 class Solution {
     Node reverseList(Node head) {
         // code here
-      Node prev = null;
-      Node curr = head;
-      while (curr != null) {
-          Node next = curr.next;
-          curr.next = prev;
-          prev = curr;
-          curr = next;
+      if(head==null||head.next==null){
+          return head;
       }
-      return prev;
+      Node newhead=reverseList(head.next);
+      Node front=head.next;
+      front.next=head;
+      head.next=null;
+      return newhead;
 
     }
     
