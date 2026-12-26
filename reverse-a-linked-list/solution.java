@@ -13,27 +13,16 @@ class Node {
 class Solution {
     Node reverseList(Node head) {
         // code here
-       List<Integer> temp=new ArrayList<>();
-       Node curr=head;
-       int i=0;
-       while(curr!=null){
-           i++;
-           temp.add(curr.data);
-           curr=curr.next;
-           
-       }
-       
-       Node curr2=head;
-       while(curr2!=null){
-           if(i>0){
-           i--;
-           curr2.data=temp.get(i);
-           curr2=curr2.next;
-           
-           }
-           
-       }
-       return head;
+      Node prev = null;
+      Node curr = head;
+      while (curr != null) {
+          Node next = curr.next;
+          curr.next = prev;
+          prev = curr;
+          curr = next;
+      }
+      return prev;
+
     }
     
 }
