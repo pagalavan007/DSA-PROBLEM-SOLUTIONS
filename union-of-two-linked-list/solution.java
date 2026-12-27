@@ -11,36 +11,28 @@ class Node {
 }*/
 class Solution {
     public Node makeUnion(Node head1, Node head2) {
-        LinkedHashSet<Integer> ss = new LinkedHashSet<>();
-
+        HashSet<Integer> ss = new HashSet<>();
+        Node dummy=new Node(0);
+        Node tail=dummy;
         Node temp1 = head1;
-        while(temp1 != null){
-            ss.add(temp1.data);
-            temp1 = temp1.next;
+        while(temp1!=null){
+            if(ss.add(temp1.data)){
+                Node node=new Node(temp1.data);
+                tail.next=node;
+                tail=node;
+            }
+            temp1=temp1.next;
         }
-
         Node temp2 = head2;
-        while(temp2 != null){
-            ss.add(temp2.data);
-            temp2 = temp2.next;
+        while(temp2!=null){
+            if(ss.add(temp2.data)){
+                Node node=new Node(temp2.data);
+                tail.next=node;
+                tail=node;
+            }
+            temp2=temp2.next;
         }
 
-        Node head = null;
-        Node tail = null;
-
-        for(int i : ss){
-            Node node = new Node(i);
-
-            if(head == null){
-                head = node;
-                tail = node;
-            }
-            else{
-                tail.next = node;
-                tail = node;
-            }
-        }
-
-        return head;
+        return dummy.next;
     }
 }
