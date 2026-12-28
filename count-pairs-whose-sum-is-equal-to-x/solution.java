@@ -15,14 +15,14 @@ class Solution {
         Node temp1=head1;
         Node temp2=head2;
         int count=0;
-        HashSet<Integer> map=new HashSet<>();
+        HashSet<Integer> ss=new HashSet<>();
         while(temp1!=null){
-            map.add(temp1.data);
+            ss.add(temp1.data);
             temp1=temp1.next;
         }
         
         while(temp2!=null){
-            if(map.contains(x-temp2.data)){
+            if(ss.contains(x-temp2.data)){
                 count++;
             }
             temp2=temp2.next;
