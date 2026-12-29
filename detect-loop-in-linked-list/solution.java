@@ -13,16 +13,17 @@ class Node {
 class Solution {
     public boolean detectLoop(Node head) {
         // code here
-        HashMap<Node,Integer> map=new HashMap<>();
-        Node temp=head;
-        while(temp!=null){
-            if(map.containsKey(temp)==true){
+        Node slow=head;
+        Node fast=head;
+        while(fast!=null&&fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast){
                 return true;
             }
-            else{
-                map.put(temp,1);
-            }
-            temp=temp.next;
+            
+               
+            
             
         }
         return false;
