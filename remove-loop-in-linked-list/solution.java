@@ -11,13 +11,13 @@ class Solution {
     public static void removeLoop(Node head) {
         Node slow = head;
         Node fast = head;
-
+        Node temp = head;
         while (fast.next!= null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
 
             if (slow == fast) {
-                Node temp = head;
+                
 
                 // Find the starting node of the loop
                 while (temp != slow) {
