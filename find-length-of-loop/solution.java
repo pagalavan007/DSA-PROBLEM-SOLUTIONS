@@ -12,27 +12,23 @@ class Node {
 class Solution {
     public int lengthOfLoop(Node head) {
         // code here
-        int ans=0;
-        HashMap<Node,Integer> hmap=new HashMap<>();
-        Node temp=head;
-        int i=0;
-        int j=0;
-        while(temp!=null){
-            if(hmap.containsKey(temp)){
-                j=hmap.get(temp);
-                break;
+        Node slow=head;
+        Node fast=head;
+        while(fast.next!=null&&fast.next.next!=null){
+            fast=fast.next.next;
+            slow=slow.next;
+            
+            if(slow==fast){
+                int count=1;
+                fast=fast.next;
+                while(slow!=fast){
+                    count++;
+                    fast=fast.next;
+                    
+                }
+            return count;
             }
-            else{
-                hmap.put(temp,i);
-                i++;
-            }
-            temp=temp.next;
         }
-        if(temp==null){
-            return 0;
-        }
-        ans=i-j;
-        
-        return ans;
+        return 0;
     }
 }
