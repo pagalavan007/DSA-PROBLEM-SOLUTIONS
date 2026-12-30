@@ -17,19 +17,15 @@ class Solution {
             fast = fast.next.next;
 
             if (slow == fast) {
-                
-
-                // Find the starting node of the loop
+                Node prev=null;
                 while (temp != slow) {
+                    
                     temp = temp.next;
                     slow = slow.next;
                 }
-
-                // Find the last node of the loop
-                while (slow.next != temp) {
-                    slow = slow.next;
+                while(slow.next!=temp){
+                    slow=slow.next;
                 }
-
                 slow.next = null;
                 return;
             }
