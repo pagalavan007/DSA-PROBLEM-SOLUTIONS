@@ -13,20 +13,22 @@ class Node {
 
 class Solution {
     public int cycleStart(Node head) {
-        // code here
-        HashMap<Node,Integer> hmap=new HashMap<>();
+        // code here 
+        Node slow=head;
+        Node fast=head;
         Node temp=head;
        
-        while(temp!=null){
-            if(hmap.containsKey(temp)){
-                
-                return hmap.get(temp);
+        while(fast.next!=null&&fast.next.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+            if(slow==fast){
+                while(slow!=temp){
+                    temp=temp.next;
+                    slow=slow.next;
+                }
+                return slow.data;
             }
-            else{
-                hmap.put(temp,temp.data);
-                
-            }
-            temp=temp.next;
+            
         }
         return -1;
     }
