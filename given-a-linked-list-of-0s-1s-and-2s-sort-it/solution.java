@@ -13,22 +13,32 @@ class Node {
 class Solution {
     public Node segregate(Node head) {
         // code here
-        ArrayList<Integer> list=new ArrayList<>();
+        Node zerohead=new Node(-1);
+        Node onehead=new Node(-1);
+        Node twohead=new Node(-1);
+        Node zero=zerohead;
+        Node one=onehead;
+        Node two=twohead;
         Node temp=head;
-        int i=0;
         while(temp!=null){
-            list.add(temp.data);
+            if(temp.data==0){
+                zero.next=temp;
+                zero=temp;
+            }
+            if(temp.data==1){
+                one.next=temp;
+                one=temp;
+            }
+            if(temp.data==2){
+                two.next=temp;
+                two=temp;
+            }
             temp=temp.next;
-            i++;
         }
-        Collections.sort(list);
-        head=null;
-        while(i>0){
-            Node node=new Node(list.get(i-1));
-            node.next=head;
-            head=node;
-            i--;
-        }
+        head=(zerohead.next!=null)?zerohead.next:(onehead.next!=null)?onehead.next:twohead.next;
+        zero.next=(onehead.next!=null)?onehead.next:twohead.next;
+        one.next=(twohead.next!=null)?twohead.next:null;
+        two.next=null;
         return head;
     }
 }
