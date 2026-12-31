@@ -12,41 +12,25 @@ class Node
 class Solution {
     Node sortedMerge(Node head1, Node head2) {
         // code here
-        
-        Node temp1=head1;
-        Node temp2=head2;
-        Node tail=new Node(-1);
-        Node head=tail;
-        while(temp1!=null&&temp2!=null){
-            
-            if(temp1.data<temp2.data){
-                Node node =new Node(temp1.data);
-                tail.next=node;
-                tail=node;
-                temp1=temp1.next;
-                
+        Node dummy=new Node(-1);
+        Node tail=dummy;
+        while(head1!=null&head2!=null){
+            if(head1.data<head2.data){
+                tail.next=head1;
+                head1=head1.next;
             }
             else{
-                Node node =new Node(temp2.data);
-                tail.next=node;
-                tail=node;
-                temp2=temp2.next;
+                tail.next=head2;
+                head2=head2.next;
             }
-            
+            tail=tail.next;
         }
-        while(temp1!=null){
-            Node node =new Node(temp1.data);
-            tail.next=node;
-            tail=node;
-            temp1=temp1.next;
+        if(head1!=null){
+            tail.next=head1;
         }
-        while(temp2!=null){
-            Node node =new Node(temp2.data);
-            tail.next=node;
-            tail=node;
-            temp2=temp2.next;
+        else{
+            tail.next=head2;
         }
-        head=head.next;
-        return head;
+        return dummy.next;
     }
 }
