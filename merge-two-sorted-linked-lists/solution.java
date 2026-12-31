@@ -12,30 +12,41 @@ class Node
 class Solution {
     Node sortedMerge(Node head1, Node head2) {
         // code here
-        List<Integer> hmap=new ArrayList<>();
+        
         Node temp1=head1;
         Node temp2=head2;
-        int i=0;
+        Node tail=new Node(-1);
+        Node head=tail;
+        while(temp1!=null&&temp2!=null){
+            
+            if(temp1.data<temp2.data){
+                Node node =new Node(temp1.data);
+                tail.next=node;
+                tail=node;
+                temp1=temp1.next;
+                
+            }
+            else{
+                Node node =new Node(temp2.data);
+                tail.next=node;
+                tail=node;
+                temp2=temp2.next;
+            }
+            
+        }
         while(temp1!=null){
-            hmap.add(temp1.data);
+            Node node =new Node(temp1.data);
+            tail.next=node;
+            tail=node;
             temp1=temp1.next;
-            i++;
         }
         while(temp2!=null){
-            hmap.add(temp2.data);
+            Node node =new Node(temp2.data);
+            tail.next=node;
+            tail=node;
             temp2=temp2.next;
-            i++;
         }
-        Collections.sort(hmap);
-        Node head=new Node(hmap.get(i-1));
-        i--;
-        Node temp=head;
-        while(i>0){
-            Node node=new Node(hmap.get(i-1));
-            node.next=head;
-            head=node;
-            i--;
-        }
+        head=head.next;
         return head;
     }
 }
