@@ -12,34 +12,29 @@ class Node {
 class Solution {
     Node divide(Node head) {
         // code here
-        HashMap<Integer,Integer> hmap=new HashMap<>();
         Node temp=head;
-        int i=0;
+        Node even=new Node(-1);
+        Node odd=new Node(-1);
+        Node temp1=even;
+        Node curr=even;
+        Node temp2=odd;
         while(temp!=null){
-            hmap.put(i,temp.data);
-            i++;
-            temp=temp.next;
-        }
-        i--;
-        Node dummy=new Node(-1);
-        Node tail=dummy;
-        for(int x=0;x<=i;x++){
-            if(hmap.get(x)%2==0){
-                int val=hmap.get(x);
-                Node node=new Node(val);
-                tail.next=node;
-                tail=node;
+            Node next=temp.next;
+            if((temp.data)%2==0){
+                even.next=temp;
+                even=even.next;
+                temp.next=null;
+                
             }
-        }
-        for(int x=0;x<=i;x++){
-            if(hmap.get(x)%2==1){
-                int val=hmap.get(x);
-                Node node=new Node(val);
-                tail.next=node;
-                tail=node;
+            else{
+                odd.next=temp;
+                odd=odd.next;
+                temp.next=null;
             }
+            temp=next;
         }
+        even.next=temp2.next;
         
-        return dummy.next;
+        return curr.next;
     }
 }
