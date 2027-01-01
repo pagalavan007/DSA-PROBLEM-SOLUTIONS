@@ -15,7 +15,6 @@ class Solution {
         Node temp=head;
         Node even=new Node(-1);
         Node odd=new Node(-1);
-        Node temp1=even;
         Node curr=even;
         Node temp2=odd;
         while(temp!=null){
