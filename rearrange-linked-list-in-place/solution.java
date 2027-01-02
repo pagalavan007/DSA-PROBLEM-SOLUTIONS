@@ -18,17 +18,13 @@ class Solution {
         Node temp2=reverse(slownext);
         Node dummy=new Node(-1);
         Node curr=dummy;
-        
         while(temp1!=null&&temp2!=null){
             curr.next=temp1;
             temp1=temp1.next;
             curr=curr.next;
-            
             curr.next=temp2;
             temp2=temp2.next;
-            curr=curr.next;
-            
-            
+            curr=curr.next;   
         }
         while(temp1!=null){
             curr.next=temp1;
